@@ -1,0 +1,189 @@
+<html>
+<head>
+    <title>Home</title>
+
+    <style>
+        ul{
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            background-color: #f1f1f1;
+	    text-align: center;
+        }
+
+        li img{
+            width: 50px;
+        }
+
+        ul li a{
+            display: block;
+            color: black;
+            padding: 14px 16px;
+            text-decoration: none;
+            border: 2px solid #f1f1f1;
+        }
+
+        ul li a:hover{
+            color: white;
+            border: 2px solid red;
+            background-color: #a77d9f;
+        }
+
+        #nave1 ul{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+	    text-align:center;
+        }
+
+        #nave1 ul li{
+            float: left;
+        }
+
+        .main-container{
+            display: flex;
+        }
+
+        #nave-container{
+            width: 10%;
+        }
+
+        #body-container{
+            width: 90%;
+            text-align: center;
+            font-family: sans-serif;
+        }
+
+        .side-menu li{
+            position: relative;
+	    text-align: center;
+        }
+
+        .submenu{
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 100%;
+            width: 180px;
+            background-color: #fffd9f;
+            z-index: 10;
+        }
+
+        .submenu li a{
+            padding: 10px;
+            font-size: 14px;
+            white-space: nowrap;
+	    text-align: center;
+        }
+
+        .dropdown:hover .submenu{
+            display: block;
+        }
+
+        .dashboard{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .dashboard-img{
+            width: 40%;
+        }
+
+        .dashboard-img img{
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .dashboard-content{
+            width: 60%;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP NAV -->
+<nav id="nave1" style="margin:5px;">
+    <ul>
+        <li>
+            <img style="margin-left:50px"
+                 src="https://images.vexels.com/media/users/3/142789/isolated/preview/2bfb04ad814c4995f0c537c68db5cd0b-multicolor-swirls-circle-logo.png">
+        </li>
+        <li><a href="home.html">home</a></li>
+        <li><a href="form.html">form</a></li>
+        <li><a href="about.html">about</a></li>
+        <li><a href="contact.html">contact</a></li>
+        <li><a href="login.html">login</a></li>
+    </ul>
+</nav>
+
+<div class="main-container">
+
+    <!-- SIDEBAR -->
+    <div id="nave-container">
+        <nav id="nave2" style="margin:5px;">
+            <ul class="side-menu">
+                <li><a href="home.html">home</a></li>
+                <li><a href="form.html">form</a></li>
+                <li><a href="about.html">about</a></li>
+                <li><a href="contact.html">contact</a></li>
+
+                <li class="dropdown">
+                    <a href="#">Option-1</a>
+                    <ul class="submenu">
+                        <li><a href="#">Sub-1</a></li>
+                        <li><a href="#">Sub-2</a></li>
+                        <li><a href="#">Sub-3</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">Option-2</a>
+                    <ul class="submenu">
+                        <li><a href="#">Sub-A</a></li>
+                        <li><a href="#">Sub-B</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">Option-3</a>
+                    <ul class="submenu">
+                        <li><a href="#">Sub-X</a></li>
+                        <li><a href="#">Sub-Y</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="#">Option-4</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="body-container">
+        <h1>Home Page</h1>
+
+        <div class="dashboard">
+            <div class="dashboard-img">
+                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+            </div>
+
+            <div class="dashboard-content">
+                <p>
+                    Welcome to our demo website. This page demonstrates
+                    navigation menus, hover-based sub-menus, and a
+                    clean dashboard layout using pure HTML and CSS.
+                </p>
+
+                <a href="form.html">Student Registration Form</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

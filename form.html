@@ -1,0 +1,51 @@
+<html>
+    <head>
+        <title>Student Registration Form</title>
+    </head>
+    <body style="background-color:#D79A9A">
+        <h1 style='text-align:center'>Student Registration Form</h1><br>
+        <form action='#'>
+            <label>Roll No: </label>
+            <input type="text" name='roll'><br><br>
+            <label>Name :</label>
+            <input type='text' name='fname' placeholder="First Name">.
+            <input type='text' name='lname' placeholder="Last Name"> <br><br>
+            <label>Father's Name :</label>
+            <input type='text' name='fatherName'><br><br>
+            <label>Date of birth: </label>
+            <input type='number' placeholder="Day" name='day' style="width:50px">.
+            <input type='number' placeholder="Month" name='month' style="width:50px">.
+            <input type='number' placeholder="Year" name='year' style="width:50px"> (DD-MM-YYYY)<br><br>
+            <label>Mobile No:</label>
+            <input type='text' value="+91" style="width:20px">.
+            <input type="number" name="mobile"><br><br>
+            <label>Email id:</label>
+            <input type='email' name="email"><br><br>
+            <lable>Password :</lable>
+            <input type='password' name='password'><br><br>
+            <label>Gender :</label>
+            <input type='radio' value="Male" name='gender' checked>Male
+            <input type='radio' value="Female" name='gender'>Female<br><br>
+            <label>Departement :</label>
+            <input type="checkbox" value='CSE' name='departement' checked>CSE
+            <input type="checkbox" value='CSE' name='departement' >IT
+            <input type="checkbox" value='CSE' name='departement' >ECE
+            <input type="checkbox" value='CSE' name='departement' >Civil<br><br>
+            <label>Course :</label>
+            <select>
+                <option value="">------Select current Course------</option>
+                <option value="core">core</option>
+                <option value="AI">AI</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Block Chain">Block Chain</option>
+            </select><br><br>
+            <label>Student Photo : </label>
+            <input type="file" name="student_photo" accept="image/*"><br><br>
+            <label>City : </label>
+            <input type="text" name="address"><br><br>
+            <label>Address : </label>
+            <textarea></textarea><br><br>
+            <input type='submit' value="Register">
+        </form>
+    </body>
+</html>
