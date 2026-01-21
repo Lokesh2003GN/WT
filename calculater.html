@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculater</title>
+    <style>
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        
+        }
+        .card{
+            width: 400px;
+            height: 600px;
+            background-color: bisque;
+            margin-top: 200px;
+            justify-content: center;
+            border-radius: 20px;
+        }
+        .dis{
+            height: 20%;
+            margin: 10px;
+            background-color: aqua;
+            border-radius: 20px;
+        }
+        .bts{
+            height: 75%;
+            margin: 10px;
+            background-color: aquamarine;
+            border-radius: 20px;
+        }
+        .bts-r button{
+            width: 70px;
+            height: 70px;
+            margin: 10px;
+            font-size: medium;
+            border-radius: 20px;
+            background-color: darkseagreen;
+        }
+        #disp{
+            height: 100%;
+            width: 98%;
+            background-color:aqua;
+            border-radius: 20px;
+            font-size: 50px;
+            text-align: right;
+            overflow: hidden;
+        }
+    </style>
+    <script>
+        function enter(x){
+            const d=document.getElementById("disp");
+
+            d.value=d.value+x;
+            //console.log("working");
+        }
+
+        function AC(){
+            const d=document.getElementById("disp");
+            d.value='';
+        }
+        
+        function calculate(num1, num2, operator) {
+
+            switch (operator) {
+                case '+':
+                return num1 + num2;
+                case '-':
+                return num1 - num2;
+                case '*':
+                return num1 * num2;
+                case '/':
+                if (num2 === 0) {
+                    return "Cannot divide by zero";
+                }
+                return num1 / num2;
+                case '%':
+                    return num1 % num2;
+                default:
+                return "Invalid operator";
+            }
+        }
+        function ans(){
+            const d=document.getElementById("disp").value;
+            let ans=0;
+            for(let i=0; i<d.length;i++){
+                if(d[i]<'0' || d[i]>'9'){
+                    let a=d.substring(0,i);
+                    let b=d.substring(i+1,d.length);
+                    a=parseInt(a);
+                    b=parseInt(b);
+                    let sym=d[i];
+                    ans=calculate(a,b,sym);
+                    break;
+                }
+            }
+            
+            document.getElementById("disp").value=ans;
+        }
+    </script>
+</head>
+<body>
+    <div class="card">
+        <div class="dis">
+            <input type="text" id="disp">
+        </div>
+        <div class="bts">
+            <div class="bts-r">
+                <button onclick="enter('(')">(</button>
+                <button onclick="enter(')')">)</button>
+                <button onclick="enter('%')">%</button>
+                <button onclick="AC()">AC</button>
+            </div>
+            <div class="bts-r">
+                <button onclick="enter(7)">7</button>
+                <button onclick="enter(8)">8</button>
+                <button onclick="enter(9)">9</button>
+                <button onclick="enter('/')">/</button>
+            </div>
+            <div class="bts-r">
+                <button onclick="enter(4)">4</button>
+                <button onclick="enter(5)">5</button>
+                <button onclick="enter(6)">6</button>
+                <button onclick="enter('*')">*</button>
+            </div>
+            <div class="bts-r">
+                <button onclick="enter(1)">1</button>
+                <button onclick="enter(2)">2</button>
+                <button onclick="enter(3)">3</button>
+                <button onclick="enter('-')">-</button>
+            </div>
+            <div class="bts-r">
+                <button onclick="enter(0)">0</button>
+                <button onclick="enter('.')">.</button>
+                <button onclick="ans()">=</button>
+                <button onclick="enter('+')">+</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
