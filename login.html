@@ -3,19 +3,23 @@
     <title>Login</title>
     <style>
         body{
-            margin: 0;
-            height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            height: 100vh;
+            background-color: #f1f1f1;
+            margin:0;
         }
-
         .login-card{
-            width: 320px;
-            padding: 20px;
-            text-align: center;
+        background-color: white;
+        width: 320px;
+        padding: 20px;
+        text-align: center;
+        justify-content: center;
+            align-items: center;
             border-radius: 8px;
             box-shadow: 0 0 8px rgba(0,0,0,0.15);
+
         }
 
         input, button{
@@ -23,32 +27,56 @@
             padding: 10px;
             margin-top: 10px;
 	    border-radius: 5px;
+        border: 2px solid #a77d9f;
 	    
         }
 
         button{
 	    border: none;
-            background-color: #a77d9f;
-            color: white;
+            color: black;
+            border-color: #a77d9f;
+        }
+        .btn{
+            display: flex;
+            gap: 10px;
         }
     </style>
 </head>
 
 <body>
-
     <div class="login-card">
-        <h2>Login</h2>
+        <div class="btn">
+            <button id="login-btn" onclick="log_btn()">Login</button>
+            <button id="register-btn" onclick="Reg_btn()">Register</button>
+        </div>
+        <div id="form_content"></div>
+    </div>
+</body>
+<script>
+    function log_btn(){
+        const fm = document.getElementById('form_content');
+        fm.innerHTML = `<h2>Login</h2>
 
         <input type="text" placeholder="Username">
         <input type="password" placeholder="Password">
 
-        <button>Login</button>
+        <button style="background-color: #a77d9f; border-color: #a77d9f;">Login</button>`;
+        document.getElementById('login-btn').style.backgroundColor = "#a77d9f";
+        document.getElementById('register-btn').style.backgroundColor = "";
+    }
+    function Reg_btn(){
+        const fm = document.getElementById('form_content');
+        fm.innerHTML = `<h2>Register</h2>
 
-        <p>
-            Don’t have an account?
-            <a href="form.html">Register here</a>
-        </p>
-    </div>
-
-</body>
+        <input type="text" placeholder="Username">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <input type="password" placeholder="Confirm Password">
+        
+        <button style="background-color: #a77d9f; border-color: #a77d9f;">Register</button>`;
+        document.getElementById('register-btn').style.backgroundColor = "#a77d9f";
+        document.getElementById('login-btn').style.backgroundColor = "";
+    }
+    log_btn();
+</script>
 </html>
